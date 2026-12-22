@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV - Nguyễn Duy Hiến</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #f8fafc;
+        color: #334155;
+      }
+      /* --- MÀU SẮC CHỦ ĐẠO --- */
+      .text-main-blue {
+        color: #2563eb;
+      }
+      .border-main-blue {
+        border-color: #2563eb;
+      }
+      .bg-main-blue-light {
+        background-color: #eff6ff; /* blue-50 */
+      }
+
+      /* --- CUSTOM LIST --- */
+      ul.list-custom {
+        list-style-type: none;
+        padding-left: 0;
+      }
+      ul.list-custom li {
+        position: relative;
+        padding-left: 1.25rem;
+        margin-bottom: 0.35rem;
+        line-height: 1.5;
+      }
+      ul.list-custom li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #2563eb;
+        font-size: 1.25rem;
+        line-height: 1.5rem;
+        top: -2px;
+      }
+
+      /* --- PROJECT STYLES --- */
+      .project-label {
+        font-weight: 600;
+        color: #1e293b; /* slate-800 */
+        /* display: inline-block; */
+        /* flex-shrink: 0; */
+      }
+      .project-row {
+        display: flex;
+        align-items: flex-start;
+        margin-bottom: 0.5rem;
+      }
+
+      /* --- PRINT STYLES --- */
+      @media print {
+        @page {
+          margin: 0.5cm;
+          size: A4;
+        }
+        * {
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+          font-family: Arial, Helvetica, sans-serif !important;
+        }
+        body {
+          background-color: white;
+          padding: 0 !important;
+        }
+        #resume-container {
+          box-shadow: none !important;
+          max-width: 100% !important;
+          width: 100% !important;
+        }
+        .wrapper-content {
+          padding: 1rem !important;
+        }
+        h2,
+        .job-header {
+          page-break-after: avoid !important;
+        }
+        li {
+          page-break-inside: avoid !important;
+        }
+
+        .job-header {
+          page-break-after: avoid !important;
+        }
+
+        #resume-header {
+          flex-direction: row !important;
+        }
+
+        #contact-info-grid > div {
+          justify-content: start !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="p-4 md:p-8">
+    <div
+      id="resume-container"
+      class="max-w-5xl mx-auto bg-white shadow-xl rounded-lg overflow-hidden"
+    >
+      <div id="resume-content-wrapper" class="wrapper-content p-8 md:p-12">
+        <header
+          id="resume-header"
+          class="flex flex-row items-center gap-6 md:gap-10 mb-6"
+        >
+          <div class="w-full md:text-left">
+            <h1
+              id="resume-name"
+              class="text-3xl md:text-4xl font-bold text-gray-900 mb-2 uppercase tracking-wide"
+            >
+              Đang tải...
+            </h1>
+            <div
+              id="contact-info-grid"
+              class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-gray-600 mt-3 w-3/5"
+            ></div>
+          </div>
+        </header>
+
+        <main>
+          <section class="mb-6">
+            <h2
+              class="text-lg font-bold text-main-blue uppercase border-b-2 border-main-blue pb-1 mb-3"
+            >
+              TÓM TẮT
+            </h2>
+            <p id="summary-content" class="text-gray-700">Đang tải...</p>
+          </section>
+
+          <section class="mb-6">
+            <h2
+              class="text-lg font-bold text-main-blue uppercase border-b-2 border-main-blue pb-1 mb-4"
+            >
+              KINH NGHIỆM LÀM VIỆC
+            </h2>
+            <div id="work-experience-container"></div>
+          </section>
+
+          <section class="mb-6">
+            <h2
+              class="text-lg font-bold text-main-blue uppercase border-b-2 border-main-blue pb-1 mb-3"
+            >
+              HỌC VẤN
+            </h2>
+            <div id="education-container"></div>
+          </section>
+
+          <section class="mb-2">
+            <h2
+              class="text-lg font-bold text-main-blue uppercase border-b-2 border-main-blue pb-1 mb-3"
+            >
+              THÔNG TIN THÊM
+            </h2>
+            <ul
+              id="additional-info-container"
+              class="list-custom text-gray-700"
+            ></ul>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      // ------------------------------------------------------------------
+      // 1. DỮ LIỆU RESUME (Đã cập nhật nội dung mới)
+      // ------------------------------------------------------------------
+      const resumeData = {
+        personalInfo: {
+          name: "Nguyễn Duy Hiến",
+          address: "Hà Đông, Hà Nội",
+          phone: "0347354185",
+          email: "shinestarbn1@gmail.com",
+          dob: "21/02/2002",
+        },
+        summary: `Full-stack Developer với 4 năm kinh nghiệm xây dựng sản phẩm EdTech ứng dụng AI, hệ thống ERP và thương mại điện tử. Hiện đang phát triển ứng dụng LLM cho giáo dục phổ thông (K-12): định tuyến nhiều nhà cung cấp LLM, tích hợp model tự host, kiểm soát đầu ra khi streaming, đánh giá prompt và các tính năng giọng nói (STT/TTS). Có kinh nghiệm tích hợp nền tảng bên ngoài (K12, Pancake, TikTok Shop, Shopify), xử lý luồng bất đồng bộ và tối ưu hiệu năng hệ thống.`,
+        workExperience: [
+          {
+            jobTitle: "Full Stack Developer",
+            company: "Geleximco AI (trước đây là AIdia)",
+            date: "03/2026 - Hiện tại",
+            projects: [
+              {
+                name: "AI Buddy Teacher",
+                description:
+                  "Trợ lý AI cho giáo viên K-12 (giáo án, slide, đề trắc nghiệm, luyện dạy tiếng Anh), tích hợp với nền tảng K12.",
+                technologies:
+                  "NestJS, ReactJS, TypeScript, MongoDB, Redis, Temporal, Ory Kratos, MinIO, OpenAI, vLLM, Python.",
+                participation: [
+                  "**Nền tảng LLM:** Xây dựng lớp provider LLM tập trung, định tuyến từng tính năng sang OpenAI, model của đối tác hoặc model vLLM tự host; đổi model theo từng tính năng mà không phải sửa business logic.",
+                  "**Chất lượng đầu ra:** Xây dựng bộ kiểm soát streaming phát hiện chữ Trung Quốc bị lẫn từ model Qwen tự host và sinh tiếp bằng assistant prefill (giảm tỷ lệ lỗi đến tay người dùng từ 10% đầu ra thô xuống 0 qua 150 lần chạy).",
+                  "**Đánh giá prompt:** Xây dựng bộ eval (bộ input chuẩn cố định + chấm điểm tự động) chạy trên prompt production, dùng để tìm và sửa lỗi lộ chỉ dẫn mà QC báo trong giáo án nhiều môn, gồm Toán và Ngữ văn.",
+                  "**Sinh slide:** Xây dựng service Temporal chuyển PDF sách giáo khoa thành slide PowerPoint tiếng Việt cho nhiều môn, gồm Toán và Ngữ văn: các bước tách biệt có thể retry, truyền dữ liệu trung gian qua MinIO, cache hình dùng chung, webhook báo tiến độ và client Qwen tự host.",
+                  "**Xác thực:** Sửa lỗi giáo viên bị đăng xuất giữa giờ dạy bằng phiên Ory Kratos trượt (sliding session), cấp lại token license K12 từ SSO; khi lỗi thì chặn truy cập để quyền đã bị thu hồi không tồn tại lâu hơn phiên.",
+                  "**Luyện dạy tiếng Anh:** Tích hợp dịch vụ chuyển giọng nói thành văn bản (STT) và văn bản thành giọng nói (TTS).",
+                ],
+              },
+              {
+                name: "AI Buddy Student",
+                description:
+                  "Trợ lý học tập cho học sinh, kết hợp chat AI dùng RAG, lập trình kéo thả kiểu Scratch và huấn luyện model ML ngay trên trình duyệt.",
+                technologies: "ReactJS, ExpressJS, Python, MongoDB, MinIO, TensorFlow.js.",
+                participation: [
+                  "**Chat AI dùng RAG:** Xây dựng chatbot AI trọn vẹn (Express API + giao diện chat React): truy xuất tri thức từ kho tài liệu (RAG), trả lời dạng streaming từng token.",
+                  "**Làm lại frontend:** Refactor nền tảng ứng dụng và luồng đăng nhập, chuẩn hoá các component dùng chung cho màn hình chat, camera và SCORM.",
+                  "**Backend & tích hợp:** Xây dựng admin API cấu hình hạn mức theo gói và gửi kết quả học SCORM về LMS K12.",
+                ],
+              },
+            ],
+          },
+          {
+            jobTitle: "Full Stack Developer",
+            company: "Varmeta",
+            date: "02/2024 - 02/2026",
+            projects: [
+              {
+                name: "Nền tảng vận hành nội bộ",
+                description: "Nền tảng chuyển đổi số nội bộ doanh nghiệp.",
+                technologies: "NestJS, ReactJS, MongoDB, Redis, BullMQ.",
+                participation: [
+                  "**Thông báo:** Tích hợp Zalo OA (lệnh sản xuất), Firebase (bàn giao và phối hợp công việc) và Discord (báo cáo tài chính/nhân sự) để vận hành trơn tru giữa nhiều bộ phận.",
+                  "**Đồng bộ dữ liệu:** Xây dựng luồng Webhook real-time từ Pancake, dùng BullMQ đồng bộ đơn hàng về hệ thống nội bộ, đảm bảo dữ liệu bán hàng nhất quán ngay lập tức.",
+                ],
+              },
+              {
+                name: "Hệ thống ERP",
+                description:
+                  "Hệ thống ERP toàn diện quản lý kho, đơn hàng, tài chính và nhân sự.",
+                technologies:
+                  "ReactJS, NestJS, MongoDB, Redis, Elasticsearch, BullMQ, RabbitMQ.",
+                participation: [
+                  "**Kiến trúc & bảo mật:** Xây dựng hệ thống phân quyền theo thuộc tính (ABAC) với quyền chi tiết và vai trò phân cấp, đảm bảo an toàn dữ liệu.",
+                  "**Tích hợp TikTok Shop:** Quản lý vòng đời đơn hàng (xử lý, gộp đơn, huỷ, đối soát, báo cáo) và phát triển API thao tác hàng loạt để quản lý số lượng lớn sản phẩm.",
+                  "**Vận chuyển & tự động hoá:** Thiết kế quy trình theo dõi vận chuyển và quét xác nhận đơn, với luồng duyệt và thanh toán riêng.",
+                  "**Quản lý tài chính:** Phát triển module kiểm soát chi phí nội bộ (tạo/duyệt/báo cáo) và tự động xử lý thanh toán/hoàn tiền cho đơn vận chuyển.",
+                  "**Hiệu năng & giám sát:** Dùng RabbitMQ cho tác vụ bất đồng bộ khối lượng lớn (email, báo cáo) và Elasticsearch để ghi log hoạt động người dùng và theo dõi phiên theo thời gian thực.",
+                ],
+              },
+              {
+                name: "Learning Ticket System",
+                description:
+                  "Nền tảng cho phép các học viện tạo, quản lý và bán khoá học dưới dạng vé online.",
+                technologies:
+                  "NextJS, NestJS, Prisma, Jest, PostgreSQL, Redis, Docker.",
+                participation: [
+                  "**Real-time:** Tích hợp WebSocket để gửi thông báo tức thì cho người dùng.",
+                  "**Tải đồng thời cao:** Xây dựng hàng đợi ảo bằng Redis cho bước thanh toán vé, giảm đáng kể tải cho database.",
+                  "**Tối ưu hiệu năng:** Áp dụng cache API và khoá phân tán Redis để giảm độ trễ khi nhiều người truy cập cùng lúc.",
+                  "**Event Driven:** Triển khai worker chạy định kỳ để đếm lượt xem khoá học, giảm I/O database và cải thiện hiệu năng chung.",
+                ],
+              },
+            ],
+          },
+          {
+            jobTitle: "Javascript Developer",
+            company: "Magestore",
+            date: "05/2023 - 02/2024",
+            projects: [
+              {
+                name: "Magestore POS Shopify",
+                description:
+                  "Giải pháp POS đa kênh đồng bộ tồn kho real-time với Shopify, hỗ trợ thanh toán và in hoá đơn.",
+                technologies: "ReactJS, NodeJS, PostgreSQL, Redis",
+                participation: [
+                  "**Đồng bộ dữ liệu:** Xây dựng Background Job/Cron và xử lý Webhook từ Shopify/PayPal để tồn kho luôn nhất quán theo thời gian thực.",
+                  "**Thanh toán & gói dịch vụ:** Tích hợp cổng PayPal và xây dựng quy trình tự động quản lý gói đăng ký cho người dùng.",
+                ],
+              },
+            ],
+          },
+        ],
+        education: [
+          {
+            school: "Trường Đại học Công nghệ - ĐHQG Hà Nội (UET)",
+            date: "10/2020 - 10/2024",
+            degree: "Chuyên ngành: Công nghệ Thông tin",
+            details: ["Xếp loại: Giỏi - GPA: 3.31 / 4.0"],
+          },
+        ],
+        additionalInfo: [
+          {
+            title: "Kỹ năng kỹ thuật",
+            detail:
+              "TypeScript, NodeJS, NestJS, Python, ReactJS, NextJS, TailwindCSS, MongoDB, PostgreSQL, Redis, Elasticsearch, BullMQ, RabbitMQ, Temporal, Docker",
+          },
+          {
+            title: "AI / LLM",
+            detail:
+              "OpenAI API, LLM tự host (vLLM), định tuyến nhiều provider, prompt engineering & đánh giá prompt, streaming, STT/TTS, TensorFlow.js",
+          },
+          {
+            title: "Chứng chỉ",
+            detail: "Tiếng Anh B1 VSTEP",
+          },
+        ],
+      };
+      // ------------------------------------------------------------------
+      // 2. LOGIC RENDER
+      // ------------------------------------------------------------------
+
+      // Helper: Format **text** thành đậm
+      function formatText(str) {
+        if (!str) return "";
+        return str.replace(
+          /\*\*([^*]+)\*\*/g,
+          '<strong class="font-semibold text-gray-900">$1</strong>'
+        );
+      }
+
+      // 1. Render Header
+      function renderHeader(data) {
+        document.getElementById("resume-name").textContent = data.name;
+
+        const items = [
+          {
+            icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />`,
+            text: data.dob,
+          },
+          {
+            icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />`,
+            text: data.email,
+          },
+          {
+            icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.21-1.006-.566-1.368l-1.988-1.988a2.25 2.25 0 0 0-3.182 0l-1.17 1.17a.75.75 0 0 1-1.06 0l-5.69-5.69a.75.75 0 0 1 0-1.06l1.17-1.17a2.25 2.25 0 0 0 0-3.182L5.684 3.316a2.25 2.25 0 0 0-1.368-.566H2.25A2.25 2.25 0 0 0 0 5.25v1.5Z" />`,
+            text: data.phone,
+          },
+          {
+            icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />`,
+            text: data.address,
+          },
+        ];
+
+        document.getElementById("contact-info-grid").innerHTML = items
+          .map(
+            (item) => `
+            <div class="flex items-center">
+                <svg class="w-4 h-4 text-main-blue flex-shrink-0 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">${item.icon}</svg>
+                <span>${item.text}</span>
+            </div>
+        `
+          )
+          .join("");
+      }
+
+      // 2. Render Summary
+      function renderSummary(text) {
+        document.getElementById("summary-content").textContent = text;
+      }
+
+      // 3. Render Work Experience (MỚI)
+      function renderWorkExperience(experienceArray) {
+        const container = document.getElementById("work-experience-container");
+        container.innerHTML = experienceArray
+          .map((job) => {
+            const projectsHtml = job.projects
+              .map((project, idx) => {
+                // Tạo list các task
+                const tasksHtml = project.participation
+                  .map(
+                    (task) => `
+                    <li>${formatText(task)}</li>
+                `
+                  )
+                  .join("");
+
+                return `
+                  <div class="mt-3 ${
+                    idx > 0 ? "border-t border-dashed border-gray-200 pt-4" : ""
+                  } project-item">
+                    <h4 class="font-bold text-gray-800 text-md mb-2 flex items-center">
+                        <span class="w-2 h-2 bg-main-blue rounded-full"></span>
+                        ${project.name}
+                    </h4>
+                    
+                    <div class="ml-2  text-gray-700">
+                        <ul class="list-custom mt-2">
+                          <li>
+                              <span class="project-label">Tổng quan:</span>
+                              <span class="">${project.description}</span>
+                          </li>
+                          <li>
+                            <span class="project-label">Công nghệ:</span>
+                            <span class="flex-1">${formatText(
+                              project.technologies
+                            )}</span>
+                          </li>
+                        
+                           ${tasksHtml} 
+                        </ul>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("");
+
+            return `
+              <div class="mb-6 last:mb-0">
+                <div class="job-header flex justify-between items-center mb-1 bg-main-blue-light px-3 py-1.5 rounded border-l-4 border-main-blue">
+                  <h3 class="text-base font-bold text-gray-900 uppercase">${job.jobTitle} - ${job.company}</h3>
+                  <span class=" font-semibold text-main-blue whitespace-nowrap">${job.date}</span>
+                </div>
+                <div class="pl-2">
+                    ${projectsHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // 4. Render Education
+      function renderEducation(educationArray) {
+        document.getElementById("education-container").innerHTML =
+          educationArray
+            .map(
+              (edu) => `
+            <div class="mb-3 education-item">
+                <div class="flex justify-between items-baseline mb-1">
+                    <h3 class="font-bold text-gray-900 text-base">${
+                      edu.school
+                    }</h3>
+                    <span class=" font-semibold text-gray-600">${
+                      edu.date
+                    }</span>
+                </div>
+                <p class="text-gray-700  font-medium">${edu.degree}</p>
+                <ul class="list-custom  text-gray-600 mt-1">
+                    ${edu.details.map((d) => `<li>${d}</li>`).join("")}
+                </ul>
+            </div>
+        `
+            )
+            .join("");
+      }
+
+      // 5. Render Skills (Additional Info)
+      function renderAdditionalInfo(infoArray) {
+        document.getElementById("additional-info-container").innerHTML =
+          infoArray
+            .map(
+              (info) => `
+            <li>
+                <strong class="text-gray-900 font-semibold inline-block">${
+                  info.title
+                }:</strong>
+                <span>${formatText(info.detail)}</span>
+            </li>
+            
+        `
+            )
+            .join("");
+      }
+
+      // Main Execution
+      document.addEventListener("DOMContentLoaded", () => {
+        try {
+          renderHeader(resumeData.personalInfo);
+          renderSummary(resumeData.summary);
+          renderWorkExperience(resumeData.workExperience);
+          renderEducation(resumeData.education);
+          renderAdditionalInfo(resumeData.additionalInfo);
+        } catch (error) {
+          console.error("Lỗi render:", error);
+        }
+      });
+    </script>
+  </body>
+</html>
